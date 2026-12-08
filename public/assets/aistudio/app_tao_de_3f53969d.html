@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiết lập đề kiểm tra</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F6;--card:#fff;--ink:#14233B;--mut:#5B6B80;--line:#C9D3DF;--acc:#0F7B6C;--accb:#E1F2EF;--red:#B8322A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1724;--card:#17212F;--ink:#E7EDF5;--mut:#9AA9BC;--line:#2C3A4D;--acc:#4CC2AE;--accb:#15332F;--red:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1724;--card:#17212F;--ink:#E7EDF5;--mut:#9AA9BC;--line:#2C3A4D;--acc:#4CC2AE;--accb:#15332F;--red:#FF8A80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
+header{padding:22px clamp(16px,4vw,40px) 6px}
+h1{font-size:clamp(22px,3.4vw,30px);margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+header p{margin:0;color:var(--mut)}
+main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:20px;padding:16px clamp(16px,4vw,40px) 40px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 12px;font-weight:700}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ch{display:grid;grid-template-columns:auto 1fr 64px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ch:first-of-type{border-top:0}.ch input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.ch span{font-size:14px}.ch small{display:block;color:var(--mut);font-size:12px}
+.ch input[type=number]{padding:5px 6px;text-align:center}
+.add{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+button{font:inherit;border:1px solid var(--acc);background:var(--card);color:var(--acc);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:500}
+button.p{background:var(--acc);color:#fff}[data-theme="dark"] button.p{color:#06201B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.p{color:#06201B}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.msg{padding:8px 12px;border-radius:6px;margin:0 0 10px;font-size:14px}
+.ok{background:var(--accb);color:var(--acc)}.bad{background:rgba(184,50,42,.12);color:var(--red)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:620px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}th{background:var(--accb)}td.l{text-align:left}
+tfoot td{font-weight:700;background:var(--bg)}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}.sum div{flex:1 1 120px;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.sum b{display:block;font-size:20px}.sum span{font-size:12.5px;color:var(--mut)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:6px}
+@media print{header,.left,.tools,.noprint{display:none}main{display:block;padding:0}section{border:0;padding:0}body{background:#fff;color:#000}}
+</style></head><body>
+<header><h1>Thiết lập đề kiểm tra</h1><p>Chọn lớp, nội dung và cấu trúc; ma trận đề tự tính bên phải và tải về được.</p></header>
+<main>
+<div class="left">
+<section><h2>Thông tin chung</h2>
+<label for="sch">Trường</label><input id="sch" placeholder="THPT ……………">
+<div class="row"><div><label for="sd">Sở GD&amp;ĐT</label><input id="sd" placeholder="……………"></div><div><label for="yr">Năm học</label><input id="yr" value="2026 – 2027"></div></div>
+<div class="row3"><div><label for="cl">Lớp</label><select id="cl"><option>10</option><option>11</option><option selected>12</option></select></div>
+<div><label for="hk">Học kì</label><select id="hk"><option value="1" selected>I</option><option value="2">II</option></select></div>
+<div><label for="ty">Loại đề</label><select id="ty"><option>Cuối học kì</option><option>Giữa học kì</option><option>15 phút</option></select></div></div>
+<div class="row"><div><label for="tm">Thời gian (phút)</label><input id="tm" type="number" value="90" min="15"></div><div><label for="mon">Môn</label><input id="mon" value="Toán" readonly></div></div>
+</section>
+<section><h2>Nội dung cần kiểm tra</h2>
+<p style="margin:0 0 6px;color:var(--mut);font-size:13px">Tích chọn nội dung; ô số bên phải là trọng số (ví dụ số tiết) để chia số câu.</p>
+<div id="chs"></div>
+<div class="add"><input id="newc" placeholder="Thêm nội dung riêng…" aria-label="Thêm nội dung riêng"><button id="addb" type="button">Thêm</button></div>
+</section>
+<section><h2>Cấu trúc đề</h2>
+<div class="row3"><div><label for="n1">Nhiều lựa chọn (câu)</label><input id="n1" type="number" value="12" min="0"></div>
+<div><label for="n2">Đúng – sai (câu)</label><input id="n2" type="number" value="4" min="0"></div>
+<div><label for="n3">Trả lời ngắn (câu)</label><input id="n3" type="number" value="6" min="0"></div></div>
+<p style="margin:8px 0 0;color:var(--mut);font-size:13px">Điểm: 0,25/câu · 1,0/câu (4 ý) · 0,5/câu. Tổng cần bằng 10.</p>
+<h2 style="margin-top:16px">Tỉ lệ mức độ (%)</h2>
+<div class="row3"><div><label for="lb">Biết</label><input id="lb" type="number" value="30"></div><div><label for="lh">Hiểu</label><input id="lh" type="number" value="40"></div><div><label for="lv">Vận dụng</label><input id="lv" type="number" value="30"></div></div>
+<div class="bar" aria-hidden="true"><i id="b1" style="background:#7FB8D9"></i><i id="b2" style="background:var(--acc)"></i><i id="b3" style="background:#E0A33A"></i></div>
+</section>
+</div>
+<div>
+<section id="out"><div id="msg"></div>
+<div class="sum" id="sum"></div>
+<h2>Ma trận đề (số câu; Phần II tính theo ý)</h2>
+<div class="wrap"><table id="mt"></table></div>
+<div class="tools noprint"><button class="p" id="dl" type="button">Tải ma trận (Word)</button><button id="pr" type="button">In</button><button id="cp" type="button">Sao chép yêu cầu tạo đề</button></div>
+<p class="noprint" style="color:var(--mut);font-size:13px;margin:10px 0 0">Mục “Sao chép yêu cầu” cho ra văn bản mô tả đề để bạn dán vào Claude và nhờ viết bản đặc tả, đề và đáp án.</p>
+</section></div>
+</main>
+<script>
+const DATA={
+"10|1":["Mệnh đề và tập hợp","Bất phương trình và hệ bất phương trình bậc nhất hai ẩn","Hệ thức lượng trong tam giác","Vectơ","Các số đặc trưng của mẫu số liệu không ghép nhóm"],
+"10|2":["Hàm số, đồ thị và ứng dụng","Phương pháp tọa độ trong mặt phẳng","Đại số tổ hợp","Tính xác suất theo định nghĩa cổ điển"],
+"11|1":["Hàm số lượng giác và phương trình lượng giác","Dãy số, cấp số cộng và cấp số nhân","Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm","Quan hệ song song trong không gian"],
+"11|2":["Giới hạn, hàm số liên tục","Hàm số mũ và hàm số lôgarit","Quan hệ vuông góc trong không gian","Các quy tắc tính xác suất","Đạo hàm"],
+"12|1":["Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số","Vectơ và hệ trục tọa độ trong không gian","Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm"],
+"12|2":["Nguyên hàm và tích phân","Phương pháp tọa độ trong không gian","Xác suất có điều kiện"]};
+const $=id=>document.getElementById(id);let list=[];
+function load(){const k=$('cl').value+'|'+$('hk').value;list=(DATA[k]||[]).map(n=>({n,on:true,w:3}));drawCh();calc();}
+function drawCh(){const box=$('chs');box.innerHTML='';list.forEach((c,i)=>{
+ const d=document.createElement('div');d.className='ch';
+ d.innerHTML='<input type="checkbox" '+(c.on?'checked':'')+' aria-label="Chọn"><span></span><input type="number" min="1" value="'+c.w+'" aria-label="Trọng số">';
+ d.children[1].textContent=c.n;
+ d.children[0].onchange=e=>{c.on=e.target.checked;calc()};d.children[2].oninput=e=>{c.w=Math.max(1,+e.target.value||1);calc()};
+ box.appendChild(d)});}
+// chia n theo trọng số (phần dư lớn nhất)
+function split(n,ws){const t=ws.reduce((a,b)=>a+b,0);if(!t)return ws.map(()=>0);
+ const raw=ws.map(w=>n*w/t),f=raw.map(Math.floor);let r=n-f.reduce((a,b)=>a+b,0);
+ raw.map((x,i)=>[x-f[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,r).forEach(([_,i])=>f[i]++);return f;}
+const num=id=>Math.max(0,Math.round(+$(id).value||0));
+let last={};
+function calc(){
+ const sel=list.filter(c=>c.on),ws=sel.map(c=>c.w);
+ const N=[num('n1'),num('n2')*4,num('n3')],P=[.25,.25,.5]; // Phần II: 4 ý x 0,25
+ const L=[+$('lb').value||0,+$('lh').value||0,+$('lv').value||0];const ls=L.reduce((a,b)=>a+b,0);
+ $('b1').style.flex=L[0];$('b2').style.flex=L[1];$('b3').style.flex=L[2];
+ const total=N[0]*.25+N[1]*.25+N[2]*.5;const msgs=[];let okAll=true;
+ if(!sel.length){msgs.push(['bad','Chưa chọn nội dung nào. Hãy tích ít nhất một mục bên trái.']);okAll=false}
+ if(ls!==100){msgs.push(['bad','Tỉ lệ mức độ cộng lại bằng '+ls+'%. Cần bằng 100%.']);okAll=false}
+ if(Math.abs(total-10)>1e-9){msgs.push(['bad','Tổng điểm đang là '+total.toString().replace('.',',')+'. Cần bằng 10, hãy chỉnh số câu.']);okAll=false}
+ if(okAll)msgs.push(['ok','Cấu trúc hợp lệ: tổng 10 điểm, tỉ lệ mức độ đủ 100%.']);
+ $('msg').innerHTML=msgs.map(m=>'<p class="msg '+m[0]+'">'+m[1]+'</p>').join('');
+ // mức độ theo từng phần
+ const lv=N.map(n=>split(n,L)); // [phần][B,H,V]
+ const per=[0,1,2].map(p=>split(N[p],ws.length?ws:[1])); // [phần][chương]
+ // số ý theo chương cho từng phần, rồi phân mức độ lần lượt theo hàng
+ const cell=sel.map(()=>[[0,0,0],[0,0,0],[0,0,0]]);
+ [0,1,2].forEach(p=>{const left=lv[p].slice();
+  sel.forEach((c,i)=>{let need=per[p][i];
+   // lấy lần lượt các mức theo phần dư lớn nhất của chính chương
+   const part=split(need,left.map(x=>x||0).some(x=>x>0)?left:[1,1,1]);
+   for(let k=0;k<3;k++){const take=Math.min(part[k],left[k]);cell[i][p][k]=take;left[k]-=take;need-=take}
+   for(let k=0;need>0&&k<3;k++){const take=Math.min(need,left[k]);cell[i][p][k]+=take;left[k]-=take;need-=take}
+  });});
+ last={sel,cell,N,total,lv,L};
+ let h='<thead><tr><th rowspan="2">Nội dung</th><th colspan="3">Phần I</th><th colspan="3">Phần II (ý)</th><th colspan="3">Phần III</th><th rowspan="2">Điểm</th></tr><tr>'+'<th>Biết</th><th>Hiểu</th><th>VD</th>'.repeat(3)+'</tr></thead><tbody>';
+ const f=x=>String(Math.round(x*100)/100).replace('.',',');
+ sel.forEach((c,i)=>{const pts=cell[i].reduce((a,r,p)=>a+r.reduce((s,x)=>s+x,0)*P[p],0);
+  h+='<tr><td class="l"></td>'+cell[i].map(r=>r.map(x=>'<td>'+(x||'')+'</td>').join('')).join('')+'<td>'+f(pts)+'</td></tr>';});
+ h+='</tbody><tfoot><tr><td class="l">Tổng</td>'+[0,1,2].map(p=>lv[p].map(x=>'<td>'+x+'</td>').join('')).join('')+'<td>'+f(total)+'</td></tr>'+
+ '<tr><td class="l">Tỉ lệ (%)</td>'+[0,1,2].map(p=>lv[p].map(x=>'<td>'+(total?f(x*P[p]*10):'')+'</td>').join('')).join('')+'<td></td></tr></tfoot>';
+ $('mt').innerHTML=h;[...$('mt').querySelectorAll('tbody tr')].forEach((r,i)=>r.children[0].textContent=sel[i].n);
+ const lp=[0,1,2].map(k=>[0,1,2].reduce((a,p)=>a+lv[p][k]*P[p],0));
+ $('sum').innerHTML=[[N[0]+N[2]+num('n2')+' câu','Tổng số câu ('+N[0]+' + '+num('n2')+' + '+N[2]+')'],[f(total)+' điểm','Tổng điểm'],
+  [f(lp[0])+' / '+f(lp[1])+' / '+f(lp[2]),'Điểm Biết / Hiểu / Vận dụng']].map(a=>'<div><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('');
+}
+function info(){const g=id=>$(id).value;return {sch:g('sch')||'THPT ……………',sd:g('sd')||'……………',yr:g('yr'),cl:g('cl'),hk:$('hk').selectedOptions[0].text,ty:g('ty'),tm:g('tm')};}
+$('dl').onclick=()=>{const i=info(),t=$('mt').outerHTML;
+ const html='<html><head><meta charset="utf-8"><style>body{font-family:"Times New Roman";font-size:13pt}table{border-collapse:collapse}td,th{border:1px solid #000;padding:3pt;text-align:center}td:first-child{text-align:left}</style></head><body><p>SỞ GD&ĐT '+i.sd+' – TRƯỜNG '+i.sch+'</p><h3 style="text-align:center">MA TRẬN ĐỀ '+i.ty.toUpperCase()+' '+i.hk+' – TOÁN '+i.cl+' ('+i.yr+')</h3><p>Thời gian: '+i.tm+' phút</p>'+t+'</body></html>';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/msword'}));a.download='Ma_tran_Toan'+i.cl+'_HK'+i.hk+'.doc';a.click();};
+$('pr').onclick=()=>window.print();
+$('cp').onclick=()=>{const i=info(),s=last;if(!s.sel||!s.sel.length)return;
+ const t='Hãy xây dựng bản đặc tả, đề kiểm tra, đáp án và hướng dẫn chấm theo Chương trình GDPT 2018.\nMôn Toán '+i.cl+', '+i.ty+' học kì '+i.hk+', '+i.tm+' phút. Trường '+i.sch+', năm học '+i.yr+'.\nNội dung: '+s.sel.map(c=>c.n).join('; ')+'.\nCấu trúc: Phần I '+s.N[0]+' câu nhiều lựa chọn; Phần II '+s.N[1]/4+' câu đúng – sai; Phần III '+s.N[2]+' câu trả lời ngắn; tổng 10 điểm.\nTỉ lệ Biết/Hiểu/Vận dụng: '+s.L.join('/')+'%.\nPhân bổ câu theo ma trận:\n'+s.sel.map((c,k)=>'- '+c.n+': P.I '+s.cell[k][0].join('/')+'; P.II '+s.cell[k][1].join('/')+' ý; P.III '+s.cell[k][2].join('/')+' (Biết/Hiểu/VD)').join('\n');
+ const done=()=>{$('cp').textContent='Đã sao chép';setTimeout(()=>$('cp').textContent='Sao chép yêu cầu tạo đề',1800)};
+ const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove();};
+$('addb').onclick=()=>{const v=$('newc').value.trim();if(!v)return;list.push({n:v,on:true,w:3});$('newc').value='';drawCh();calc()};
+$('newc').onkeydown=e=>{if(e.key==='Enter')$('addb').click()};
+['cl','hk'].forEach(id=>$(id).onchange=load);['n1','n2','n3','lb','lh','lv'].forEach(id=>$(id).oninput=calc);
+load();
+</script></body></html>

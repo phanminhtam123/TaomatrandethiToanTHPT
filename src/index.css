@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #EEF2F6;
+    color: #14233B;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    background-color: #0F1724;
+    color: #E7EDF5;
+    color-scheme: dark;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm 15mm 15mm 20mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* When printing full 5-part package, hide the standalone matrix card */
+  body.print-mode-package .print-matrix-section {
+    display: none !important;
+  }
+
+  /* When printing only the matrix, hide the 5-part package viewer */
+  body.print-mode-matrix .print-package-section {
+    display: none !important;
+  }
+
+  .print-matrix-section,
+  .print-package-section {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .exam-a4-canvas {
+    border: none !important;
+    padding: 0 !important;
+    font-size: 13pt !important;
+    line-height: 1.35 !important;
+    color: #000000 !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+    border-top: none !important;
+    padding-top: 0 !important;
+  }
+
+  .print-matrix-table,
+  .exam-a4-canvas table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 11.5pt !important;
+    color: #000000 !important;
+  }
+
+  .print-matrix-table th,
+  .print-matrix-table td,
+  .exam-a4-canvas th,
+  .exam-a4-canvas td {
+    border: 1px solid #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 3.5pt 5pt !important;
+  }
+
+  .exam-a4-canvas tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}

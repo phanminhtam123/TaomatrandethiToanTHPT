@@ -1,0 +1,6 @@
+{
+  "name": "Thiết lập đề kiểm tra",
+  "description": "Ứng dụng thiết lập ma trận đề kiểm tra môn Toán THPT theo Chương trình GDPT 2018, xuất file Word, in ấn và lưu trữ danh sách đề đã tạo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
