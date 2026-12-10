@@ -28,7 +28,7 @@ function getGeminiClient(): GoogleGenAI {
   return new GoogleGenAI({
     apiKey,
     httpOptions: {
-      timeout: 18000,
+      timeout: 55000,
       headers: {
         'User-Agent': 'aistudio-build',
       },
@@ -107,7 +107,7 @@ const examResponseSchema = {
           stem: {
             type: Type.STRING,
             description:
-              'Nội dung câu hỏi rõ ràng, dùng ký hiệu toán học Unicode chuẩn (ví dụ: x², x³, √2, π, ≤, ≥, ≠, ∈, ∞, ∫, →, ⇒, ⇔, ∠, Δ, a₁, x₀). KHÔNG dùng mã LaTeX có dấu \\ hoặc $.',
+              'Nội dung câu hỏi chuẩn môn Toán THPT, KHÔNG ghi nhãn [Tên chương] ở đầu câu. Mọi công thức, biểu thức toán học đặt trong cặp dấu $ ... $ theo cú pháp LaTeX gọn sạch (ví dụ: $A = [2; 9]$, $\\frac{2x+1}{x-1}$, $\\sqrt{x^2+1}$, $\\overrightarrow{AB}$) để xuất chuẩn Word Equation (eqn).',
           },
           tableData: {
             type: Type.OBJECT,
@@ -138,7 +138,8 @@ const examResponseSchema = {
           },
           solution: {
             type: Type.STRING,
-            description: 'Lời giải chi tiết từng bước, kiểm chứng rõ đáp án đúng.',
+            description:
+              'Lời giải chi tiết trình bày xuống dòng từng bước bằng ký tự \\n (ví dụ: • Bước 1: ...\\n• Bước 2: ...\\n• Kết luận: Chọn ...), công thức toán bọc trong $ ... $.',
           },
         },
       },
@@ -155,7 +156,7 @@ const examResponseSchema = {
           stem: {
             type: Type.STRING,
             description:
-              'Đề dẫn chung cho câu hỏi Đúng - Sai, viết bằng ký hiệu toán học Unicode sạch đẹp (không dùng LaTeX \\ hay $).',
+              'Đề dẫn chung cho câu hỏi Đúng - Sai, KHÔNG ghi nhãn [Tên chương] ở đầu câu, các biểu thức toán bọc trong $ ... $ chuẩn Word Equation (eqn).',
           },
           tableData: {
             type: Type.OBJECT,
@@ -182,7 +183,8 @@ const examResponseSchema = {
                 isTrue: { type: Type.BOOLEAN, description: 'true nếu Đúng, false nếu Sai.' },
                 explanation: {
                   type: Type.STRING,
-                  description: 'Giải thích / chứng minh chi tiết lý do Đúng hoặc Sai.',
+                  description:
+                    'Giải thích / chứng minh chi tiết lý do Đúng hoặc Sai, trình bày xuống dòng theo từng bước (\\n) và bọc biểu thức toán trong $ ... $.',
                 },
               },
             },
@@ -203,7 +205,7 @@ const examResponseSchema = {
           stem: {
             type: Type.STRING,
             description:
-              'Nội dung câu hỏi (nêu rõ quy tắc làm tròn nếu kết quả là số thập phân, ví dụ làm tròn đến hàng phần mười hoặc hàng phần trăm). Dùng ký hiệu toán học Unicode chuẩn.',
+              'Nội dung câu hỏi (KHÔNG ghi nhãn [Tên chương] ở đầu câu; nêu rõ quy tắc làm tròn nếu kết quả là số thập phân). Bọc biểu thức toán trong $ ... $ chuẩn Word Equation (eqn).',
           },
           tableData: {
             type: Type.OBJECT,
@@ -223,7 +225,8 @@ const examResponseSchema = {
           },
           solution: {
             type: Type.STRING,
-            description: 'Lời giải chi tiết, có phân chia các bước tính toán để làm hướng dẫn chấm.',
+            description:
+              'Lời giải chi tiết trình bày xuống dòng từng bước bằng \\n (• Bước 1: ...\\n• Bước 2: ...), bọc biểu thức toán trong $ ... $.',
           },
         },
       },
@@ -241,15 +244,17 @@ const examResponseSchema = {
           points: { type: Type.NUMBER, description: 'Số điểm của câu tự luận này.' },
           stem: {
             type: Type.STRING,
-            description: 'Nội dung đề bài tự luận rõ ràng bằng ký hiệu toán học Unicode chuẩn.',
+            description:
+              'Nội dung đề bài tự luận rõ ràng (KHÔNG ghi nhãn [Tên chương] ở đầu câu), bọc biểu thức toán trong $ ... $ chuẩn Word Equation (eqn).',
           },
           answerSummary: {
             type: Type.STRING,
-            description: 'Tóm tắt đáp số chính của câu tự luận.',
+            description: 'Tóm tắt đáp số chính của câu tự luận, công thức bọc trong $ ... $.',
           },
           gradingSteps: {
             type: Type.STRING,
-            description: 'Hướng dẫn chấm chi tiết chia theo từng bước và thang điểm bộ phận.',
+            description:
+              'Hướng dẫn chấm chi tiết chia theo từng bước xuống dòng (\\n) kèm thang điểm bộ phận, công thức bọc trong $ ... $.',
           },
         },
       },
@@ -493,7 +498,14 @@ async function startServer() {
       const errMsg = error instanceof Error ? error.message : 'Lỗi không xác định khi tạo đề.';
       console.error('Error generating exam:', error);
 
-      if (errMsg.includes('API_KEY_INVALID') || errMsg.includes('PERMISSION_DENIED') || errMsg.includes('403')) {
+      if (
+        errMsg.includes('API_KEY_INVALID') ||
+        errMsg.includes('API key not valid') ||
+        errMsg.includes('UNAUTHENTICATED') ||
+        errMsg.includes('PERMISSION_DENIED') ||
+        errMsg.includes('401') ||
+        errMsg.includes('403')
+      ) {
         res.status(403).json({
           error:
             'Khóa Gemini API không hợp lệ hoặc thiếu quyền truy cập. Vui lòng kiểm tra khóa trong Settings > Secrets.',

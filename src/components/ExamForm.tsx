@@ -52,7 +52,7 @@ export function ExamForm({
   onGradeOrSemesterChange,
 }: ExamFormProps) {
   const [newChapterName, setNewChapterName] = useState('');
-  const [catalogScope, setCatalogScope] = useState<'current' | 'all-thpt'>('current');
+  const [catalogScope, setCatalogScope] = useState<'current' | 'current-grade' | 'all-thpt'>('current');
   const [catalogKind, setCatalogKind] = useState<'all' | 'chapter' | 'lesson'>('all');
   const [showWeightEditor, setShowWeightEditor] = useState(false);
   const [showPointDivider, setShowPointDivider] = useState(false);
@@ -74,13 +74,15 @@ export function ExamForm({
     tl: (config.part4Count || 0) > 0,
   }));
 
-  // Khi người dùng nhập từ khóa tìm kiếm, nếu lớp hiện tại không khớp thì tự động tìm trên toàn bộ chương trình Toán THPT (Lớp 10, 11, 12)
+  // Khi người dùng nhập từ khóa tìm kiếm, nếu phạm vi hiện tại không khớp thì tự động tìm trên toàn bộ chương trình Toán THPT (Lớp 10, 11, 12)
   const filteredCatalog = useMemo(() => {
     const query = newChapterName.trim();
+    const gradeArg = catalogScope === 'all-thpt' ? 'all' : config.grade;
+    const semesterArg = catalogScope === 'current' ? config.semester : 'all';
     const primaryList = filterMathCatalog(
       query,
-      catalogScope === 'current' ? config.grade : 'all',
-      catalogScope === 'current' ? config.semester : 'all',
+      gradeArg,
+      semesterArg,
       catalogKind
     );
     if (primaryList.length > 0 || !query || catalogScope === 'all-thpt') {
@@ -698,6 +700,17 @@ export function ExamForm({
                 }`}
               >
                 Toán {config.grade} – HK {formatSemesterRoman(config.semester)}
+              </button>
+              <button
+                type="button"
+                onClick={() => setCatalogScope('current-grade')}
+                className={`rounded px-2 py-1 text-[11.5px] font-medium transition-colors cursor-pointer ${
+                  catalogScope === 'current-grade'
+                    ? 'bg-[#0F7B6C] dark:bg-[#4CC2AE] text-white dark:text-[#06201B]'
+                    : 'bg-white dark:bg-[#17212F] text-[#5B6B80] dark:text-[#9AA9BC] hover:text-[#14233B] dark:hover:text-[#E7EDF5]'
+                }`}
+              >
+                Cả năm Lớp {config.grade}
               </button>
               <button
                 type="button"
